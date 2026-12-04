@@ -1,0 +1,466 @@
+{
+  "master": {
+    "tree": "dda9f97a9a91c1a5876fc32b5f4a6a41e6d15dd6",
+    "repetitions": 3,
+    "observations": [
+      {
+        "Name": "new-volume",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-no-recognized-format",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-recognized-format",
+        "Outer": "xfs",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-outer-read-error",
+        "Outer": "error",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 0
+      },
+      {
+        "Name": "restart-inner-read-error",
+        "Outer": "unknown",
+        "Inner": "error",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-read-only",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-observation-recognized",
+        "Outer": "xfs",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-second-observation-recognized",
+        "Outer": "unknown",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-block-no-data",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "encrypted-empty-inner-filesystem",
+        "Outer": "crypto_LUKS",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      }
+    ]
+  },
+  "5243-rebased": {
+    "tree": "da648026a0bbf2fe901b4d4f530efbea73243cf9",
+    "repetitions": 3,
+    "observations": [
+      {
+        "Name": "new-volume",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-no-recognized-format",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-recognized-format",
+        "Outer": "xfs",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-outer-read-error",
+        "Outer": "error",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 0
+      },
+      {
+        "Name": "restart-inner-read-error",
+        "Outer": "unknown",
+        "Inner": "error",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-read-only",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-observation-recognized",
+        "Outer": "xfs",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-second-observation-recognized",
+        "Outer": "unknown",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-block-no-data",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Aborted",
+        "OuterProbes": 1,
+        "InnerProbes": 0
+      },
+      {
+        "Name": "encrypted-empty-inner-filesystem",
+        "Outer": "crypto_LUKS",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      }
+    ]
+  },
+  "metalogic": {
+    "tree": "8b8fa59518acdbf5d2a3ce45a851c5c59ebfe2dd",
+    "repetitions": 3,
+    "observations": [
+      {
+        "Name": "new-volume",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-no-recognized-format",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-recognized-format",
+        "Outer": "xfs",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-outer-read-error",
+        "Outer": "error",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 0
+      },
+      {
+        "Name": "restart-inner-read-error",
+        "Outer": "unknown",
+        "Inner": "error",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-read-only",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-observation-recognized",
+        "Outer": "xfs",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Aborted",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-second-observation-recognized",
+        "Outer": "unknown",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-block-no-data",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "encrypted-empty-inner-filesystem",
+        "Outer": "crypto_LUKS",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      }
+    ]
+  },
+  "both": {
+    "tree": "3e9c9179569e9d38ac0a694802b7bb32b1f878e0",
+    "repetitions": 3,
+    "observations": [
+      {
+        "Name": "new-volume",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-no-recognized-format",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 1,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-recognized-format",
+        "Outer": "xfs",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-outer-read-error",
+        "Outer": "error",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 0
+      },
+      {
+        "Name": "restart-inner-read-error",
+        "Outer": "unknown",
+        "Inner": "error",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-read-only",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Internal",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-observation-recognized",
+        "Outer": "xfs",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Aborted",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-second-observation-recognized",
+        "Outer": "unknown",
+        "Inner": "xfs",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      },
+      {
+        "Name": "restart-first-block-no-data",
+        "Outer": "unknown",
+        "Inner": "unknown",
+        "Prior": true,
+        "FormatCalls": 0,
+        "OK": false,
+        "Code": "Aborted",
+        "OuterProbes": 1,
+        "InnerProbes": 0
+      },
+      {
+        "Name": "encrypted-empty-inner-filesystem",
+        "Outer": "crypto_LUKS",
+        "Inner": "unknown",
+        "Prior": false,
+        "FormatCalls": 1,
+        "OK": true,
+        "Code": "OK",
+        "OuterProbes": 1,
+        "InnerProbes": 1
+      }
+    ]
+  }
+}

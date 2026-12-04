@@ -1,0 +1,76 @@
+package csi
+
+import (
+	"errors"
+	"fmt"
+	"strings"
+
+	"k8s.io/mount-utils"
+	utilexec "k8s.io/utils/exec"
+)
+
+// These objects exist only in the Go test overlay. There is no subprocess fallback.
+var researchMount *mount.FakeMounter
+var researchMountExec, researchOuterExec, researchResizeExec *researchExec
+
+func researchForcedExec(_ map[string]string) utilexec.Interface { return researchMountExec }
+
+type researchExec struct {
+	utilexec.Interface
+	observed               string
+	probes                 int
+	formatCalls            int
+	errorOnFormat          bool
+	simulatedHasFilesystem *bool
+}
+type researchCommand struct {
+	utilexec.Cmd
+	run func() ([]byte, error)
+}
+
+func (c researchCommand) CombinedOutput() ([]byte, error) { return c.run() }
+func (x *researchExec) Command(op string, _ ...string) utilexec.Cmd {
+	return researchCommand{run: func() ([]byte, error) {
+		switch {
+		case op == "blkid":
+			x.probes++
+			switch x.observed {
+			case "unknown":
+				return nil, nil
+			case "error":
+				return nil, errors.New("synthetic observation unavailable")
+			case "crypto_LUKS":
+				return []byte("TYPE=crypto_LUKS\n"), nil
+			case "xfs":
+				return []byte("TYPE=xfs\n"), nil
+			default:
+				panic("unexpected observation")
+			}
+		case strings.HasPrefix(op, "mkfs."):
+			x.formatCalls++
+			if x.errorOnFormat {
+				return nil, errors.New("inert initialization boundary")
+			}
+			*x.simulatedHasFilesystem = true
+			return nil, nil
+		case op == "blockdev":
+			// Capacity changes are outside this experiment. The resizer skips them.
+			return []byte("1\n"), nil
+		case op == "fsck":
+			return nil, nil
+		default:
+			panic(fmt.Sprintf("unexpected synthetic command %q", op))
+		}
+	}}
+}
+
+var researchMappedDevice, researchOpenedDevice string
+
+func researchOpen(device string) error { researchOpenedDevice = device; return nil }
+func researchNull(device string) (bool, error) {
+	if device != researchMappedDevice {
+		panic("unexpected mapping")
+	}
+	return false, nil
+}
+func researchUnexpectedCrypto(any) error { panic("unexpected encryption operation") }

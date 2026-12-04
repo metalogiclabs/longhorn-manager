@@ -1,0 +1,119 @@
+package csi
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"google.golang.org/grpc/status"
+	"io"
+	"os"
+	"path/filepath"
+	"testing"
+
+	pb "github.com/container-storage-interface/spec/lib/go/csi"
+	"github.com/sirupsen/logrus"
+	"k8s.io/mount-utils"
+
+	lh "github.com/longhorn/longhorn-manager/client"
+)
+
+// All API responses originate from the retained JSON. Any method other than ById
+// is unimplemented and would fail the experiment, including a manager-state write.
+type researchVolumes struct {
+	lh.VolumeOperations
+	stored []byte
+	reads  int
+}
+
+func (s *researchVolumes) ById(string) (*lh.Volume, error) {
+	s.reads++
+	var v lh.Volume
+	return &v, json.Unmarshal(s.stored, &v)
+}
+
+func TestResearchVolumeHistory(t *testing.T) {
+	dir := t.TempDir()
+	device := filepath.Join(dir, "regular-file")
+	// The release-candidate readability helper, if present, reads an ordinary
+	// zero-filled scratch file. The test never opens an operating-system device.
+	if err := os.WriteFile(device, make([]byte, 8192), 0600); err != nil {
+		t.Fatal(err)
+	}
+	file := lh.Volume{Name: "unit-volume", Ready: true, Frontend: "blockdev", State: "attached",
+		DataEngine: "v1", AccessMode: "rwo", Controllers: []lh.Controller{{Endpoint: device}}}
+	state, err := json.Marshal(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	store := &researchVolumes{stored: state}
+	log := logrus.New()
+	log.SetOutput(io.Discard)
+	req := &pb.NodeStageVolumeRequest{VolumeId: "unit-volume", StagingTargetPath: filepath.Join(dir, "stage"),
+		VolumeCapability: &pb.VolumeCapability{AccessType: &pb.VolumeCapability_Mount{
+			Mount: &pb.VolumeCapability_MountVolume{FsType: "xfs"}}, AccessMode: &pb.VolumeCapability_AccessMode{
+			Mode: pb.VolumeCapability_AccessMode_SINGLE_NODE_WRITER}}}
+	var hasFS bool
+	type row struct {
+		Name, Outer, Inner       string
+		Prior                    bool
+		FormatCalls              int
+		OK                       bool
+		Code                     string
+		OuterProbes, InnerProbes int
+	}
+	var rows []row
+	run := func(name, outer, inner string, rejectFormat bool, flags []string) {
+		ns := &NodeServer{apiClient: &lh.RancherClient{Volume: store}, nodeID: "test-node", log: logrus.NewEntry(log)}
+		researchMount = mount.NewFakeMounter(nil)
+		researchOuterExec = &researchExec{observed: outer}
+		researchMountExec = &researchExec{observed: inner, errorOnFormat: rejectFormat, simulatedHasFilesystem: &hasFS}
+		researchResizeExec = &researchExec{}
+		req.GetVolumeCapability().GetMount().MountFlags = flags
+		prior := hasFS
+		resp, err := ns.NodeStageVolume(context.Background(), req)
+		ok := resp != nil && err == nil
+		rows = append(rows, row{name, outer, inner, prior, researchMountExec.formatCalls, ok, status.Code(err).String(), researchOuterExec.probes, researchMountExec.probes})
+	}
+	run("new-volume", "unknown", "unknown", false, nil)
+	if !hasFS {
+		t.Fatal("first stage did not initialize the simulated volume")
+	}
+	run("restart-no-recognized-format", "unknown", "unknown", true, nil)
+	run("restart-recognized-format", "xfs", "xfs", true, nil)
+	run("restart-outer-read-error", "error", "unknown", true, nil)
+	run("restart-inner-read-error", "unknown", "error", true, nil)
+	run("restart-read-only", "unknown", "unknown", true, []string{"ro"})
+	run("restart-first-observation-recognized", "xfs", "unknown", true, nil)
+	run("restart-second-observation-recognized", "unknown", "xfs", true, nil)
+	if err := os.Truncate(device, 0); err != nil {
+		t.Fatal(err)
+	}
+	run("restart-first-block-no-data", "unknown", "unknown", true, nil)
+	if err := os.Truncate(device, 8192); err != nil {
+		t.Fatal(err)
+	}
+	file.Encrypted = true
+	state, err = json.Marshal(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	store.stored = state
+	req.Secrets = map[string]string{"CRYPTO_KEY_VALUE": "fixture"}
+	researchMappedDevice = filepath.Join(dir, "mapped-regular-file")
+	if err := os.WriteFile(researchMappedDevice, nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	hasFS = false
+	run("encrypted-empty-inner-filesystem", "crypto_LUKS", "unknown", false, nil)
+	if researchOpenedDevice != device || !hasFS {
+		t.Fatal("mapping fixture did not initialize")
+	}
+	if store.reads != len(rows) || !bytes.Equal(state, store.stored) {
+		t.Fatal("unexpected change in manager interaction")
+	}
+	for _, r := range rows {
+		b, _ := json.Marshal(r)
+		fmt.Println("TRIAL", string(b))
+	}
+}
